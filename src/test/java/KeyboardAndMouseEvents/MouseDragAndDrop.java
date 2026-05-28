@@ -25,16 +25,15 @@ public class MouseDragAndDrop {
 //		// to scroll down by particular pixel
 //		jse.executeScript("window.scrollBy(0,600)");  // (200,0)
 //		
-		wait(5000);
 
+		System.out.println("Text before drag and drop: " + driver.findElement(By.xpath("//*[@id=\"droppable\"]")).getText());
+		Thread.sleep(4000);		
 		
-		//Perform drag and drop
-		Actions acts = new Actions(driver); 
+		// Perform drag and drop
+		Actions acts = new Actions(driver);
 		acts.dragAndDrop(from, to).build().perform();
-		
-		
-		System.out.println("Text after drag and drop: " + driver.findElement
-				(By.xpath("//*[@id=\"draggable\"]")).getText());
+
+		System.out.println("Text after drag and drop: " + driver.findElement(By.xpath("//*[@id=\"droppable\"]")).getText());
 	
 	}
 
